@@ -91,3 +91,28 @@ fn release_executable_uses_local_module_without_source_at_runtime() {
     assert!(run.status.success(), "{run:?}");
     assert_eq!(String::from_utf8(run.stdout).unwrap().trim(), "81");
 }
+
+#[test]
+fn batch_check_reports_each_failure_and_respects_quiet() {
+    let tmp = tempfile::tempdir().unwrap();
+    let dir = tmp.path();
+    fs::write(dir.join("first.rl"), "say missing\n").unwrap();
+    fs::write(dir.join("second.rl"), "say 1 +\n").unwrap();
+    fs::write(dir.join("valid.rl"), "say 7\n").unwrap();
+    let check = |files: &[&str]| {
+        Command::new(env!("CARGO_BIN_EXE_rlang"))
+            .current_dir(dir)
+            .args(["check", "--quiet"])
+            .args(files)
+            .output()
+            .unwrap()
+    };
+    let mixed = check(&["first.rl", "valid.rl", "second.rl"]);
+    let errors = String::from_utf8_lossy(&mixed.stderr);
+    assert_eq!(mixed.status.code(), Some(1));
+    assert!(errors.contains("first.rl") && errors.contains("second.rl"), "{errors}");
+    assert!(errors.contains("2 of 3 entries"), "{errors}");
+    let good = check(&["valid.rl"]);
+    assert!(good.status.success());
+    assert!(good.stdout.is_empty());
+}

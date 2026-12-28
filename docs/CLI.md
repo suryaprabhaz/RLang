@@ -5,7 +5,7 @@ Run `rlang --help` or `rlang <command> --help`. Source commands accept a file or
 | Command | Effect |
 | --- | --- |
 | `new demo` / `init` | Create a project or add missing starter files to the current directory |
-| `check [file]` | Parse and analyze source and local imports, returning nonzero on errors |
+| `check [files...] [--quiet]` | Parse and analyze source and local imports, returning nonzero on errors |
 | `run [file] [args...]` | Build a temporary native program and forward its exit status |
 | `build [file] [-o path] [--release] [--debug]` | Write an executable under build/ or at a chosen path. Flags select optimization and line hooks. |
 | `test [directory]` | Build and run each top-level .rl file in tests/ or the given directory. Empty suites fail. |
@@ -15,6 +15,10 @@ Run `rlang --help` or `rlang <command> --help`. Source commands accept a file or
 | `install` / `update` | Resolve direct dependencies from the local registry and write rlang.lock |
 | `doctor` / `target` / `version` | Inspect runtime discovery, host architecture or version |
 | `clean` | Delete the current project's build directory |
+
+## Checking multiple programs
+
+Run `rlang check examples/hello.rl examples/loops.rl` to analyze independent entries in one invocation. Each entry resolves its own imports. The checker continues after an error and exits with status 1 if any entry failed. Use `-q` in a pre-commit hook to suppress the success line. Diagnostics remain on standard error.
 
 ## Interactive session
 

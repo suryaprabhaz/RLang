@@ -38,3 +38,14 @@ jobs:
         with:
           name: rlang-${{ runner.os }}-${{ runner.arch }}
           path: '*.tar.gz'
+      - if: github.event_name == 'pull_request'
+        run: python scripts/install.py --debug --prefix staging
+      - if: github.event_name == 'pull_request'
+        run: tar -czf rlang-preview-${{ runner.os }}-${{ runner.arch }}.tar.gz LICENSE README.md -C staging bin
+      - if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: rlang-debug-${{ runner.os }}-${{ runner.arch }}
+          path: 'rlang-preview-*.tar.gz'
+          if-no-files-found: error
+          retention-days: 7

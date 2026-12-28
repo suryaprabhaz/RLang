@@ -46,7 +46,13 @@ enum Cmd {
         output: Option<PathBuf>,
     },
     /// Type-check and analyze an RLang program without compiling
-    Check { file: Option<PathBuf> },
+    Check {
+        /// One or more independent entry points. Defaults to the current project.
+        files: Vec<PathBuf>,
+        /// Suppress the success summary while retaining diagnostics.
+        #[arg(long, short)]
+        quiet: bool,
+    },
     /// Run project tests under tests/
     Test { dir: Option<PathBuf> },
     /// Format RLang source files
@@ -135,21 +141,47 @@ fn main() {
                 }
             }
         }
-        Cmd::Check { file } => match resolve_entry(file).and_then(|p| load_and_check(&p)) {
-            Ok(out) => {
-                if out.diagnostics.has_errors() {
-                    eprintln!("{}", out.diagnostics.render_all());
-                    1
-                } else {
-                    println!("Check passed with 0 errors.");
-                    0
+        Cmd::Check { mut files, quiet } => {
+            if files.is_empty() {
+                match resolve_entry(None) {
+                    Ok(path) => files.push(path),
+                    Err(error) => {
+                        eprintln!("Error: {error}");
+                        std::process::exit(1);
+                    }
                 }
             }
-            Err(e) => {
-                eprintln!("Error: {}", e);
-                1
+            let mut failed = 0;
+            for path in &files {
+                match load_and_check(path) {
+                    Ok(out) => {
+                        if !out.diagnostics.diagnostics.is_empty() {
+                            eprintln!("{}", out.diagnostics.render_all());
+                        }
+                        if out.diagnostics.has_errors() {
+                            failed += 1;
+                        }
+                    }
+                    Err(error) => {
+                        eprintln!("Error in {:?}: {error}", path);
+                        failed += 1;
+                    }
+                }
             }
-        },
+            if failed > 0 {
+                eprintln!("Check failed for {failed} of {} entries.", files.len());
+                1
+            } else {
+                if !quiet {
+                    if files.len() == 1 {
+                        println!("Check passed with 0 errors.");
+                    } else {
+                        println!("Checked {} entries with 0 errors.", files.len());
+                    }
+                }
+                0
+            }
+        }
         Cmd::Build {
             file,
             release,
