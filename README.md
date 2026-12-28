@@ -1,5 +1,14 @@
 # RLang
 
+## Check a batch without executing it
+
+```sh
+rlang check examples/hello.rl examples/loops.rl
+rlang check --quiet examples/fibonacci.rl
+```
+
+The checker visits every supplied entry and reports how many failed. With no files it uses the current project. Exit status 1 signals at least one failure. See the [CLI reference](docs/CLI.md) for the full command list.
+
 ## Reading compiler errors
 
 An error after a trailing newline now has a source row and caret, including on Windows CRLF files. Terminal diagnostics replace escape controls and directional overrides with `�`. The compiler retains the original source and byte offsets.
