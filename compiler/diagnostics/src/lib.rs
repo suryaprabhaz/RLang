@@ -144,7 +144,8 @@ impl SourceFile {
         if line_1_based == 0 {
             return None;
         }
-        self.source.lines().nth(line_1_based - 1)
+        self.source.split('\n').nth(line_1_based - 1)
+            .map(|line| line.strip_suffix('\r').unwrap_or(line))
     }
 }
 
@@ -248,6 +249,10 @@ impl DiagnosticEngine {
             out.push_str(&format!("\nNote: {}\n", note));
         }
 
+        // Preserve layout while neutralising terminal escapes and bidi overrides.
+        if out.chars().any(unsafe_display) {
+            return out.chars().map(|c| if unsafe_display(c) { '�' } else { c }).collect();
+        }
         out
     }
 
@@ -260,6 +265,11 @@ impl DiagnosticEngine {
     }
 }
 
+fn unsafe_display(c: char) -> bool {
+    (c.is_control() && !matches!(c, '\n' | '\t'))
+        || matches!(c, '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}')
+}
+
 impl fmt::Display for DiagnosticEngine {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(f, "{}", self.render_all())
@@ -269,6 +279,18 @@ impl fmt::Display for DiagnosticEngine {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn empty_final_line_and_terminal_controls() {
+        let mut engine = DiagnosticEngine::new();
+        let id = engine.add_file("demo.rl", "ok\r\n");
+        assert_eq!(engine.files[id].line_text(1), Some("ok"));
+        assert_eq!(engine.files[id].line_text(2), Some(""));
+        let error = Diagnostic::error(DiagnosticKind::Syntax, "E", "\x1b[2J\u{202e}", Span::new(id, 4, 4, 2, 1));
+        let rendered = engine.format_diagnostic(&error);
+        assert!(rendered.contains("�[2J�"));
+        assert!(rendered.contains("| ^"));
+    }
 
     #[test]
     fn formats_beginner_friendly_type_error() {

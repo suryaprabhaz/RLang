@@ -1,5 +1,11 @@
 # RLang
 
+## Reading compiler errors
+
+An error after a trailing newline now has a source row and caret, including on Windows CRLF files. Terminal diagnostics replace escape controls and directional overrides with `�`. The compiler retains the original source and byte offsets.
+
+Run `cargo test --workspace --locked empty_final_line_and_terminal_controls` to exercise both cases. Columns count Unicode scalars, so wide glyphs can still affect visual alignment.
+
 ![Stage](https://img.shields.io/badge/stage-alpha-orange) ![Rust edition](https://img.shields.io/badge/Rust-2024-934c21) ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
 
 **Learn in days. Build for years.**
