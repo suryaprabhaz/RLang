@@ -1,0 +1,13 @@
+[package]
+name = "rlang-semantic"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+rlang-diagnostics = { workspace = true }
+rlang-ast = { workspace = true }
+rlang-types = { workspace = true }
+
+[dev-dependencies]
+rlang-parser = { workspace = true }

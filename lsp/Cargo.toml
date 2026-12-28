@@ -1,0 +1,13 @@
+[package]
+name = "rlang-lsp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+rlang-diagnostics = { workspace = true }
+rlang-driver = { workspace = true }
+rlang-semantic = { workspace = true }
+rlang-fmt = { workspace = true }

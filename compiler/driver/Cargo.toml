@@ -1,0 +1,19 @@
+[package]
+name = "rlang-driver"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+rlang-diagnostics = { workspace = true }
+rlang-lexer = { workspace = true }
+rlang-ast = { workspace = true }
+rlang-parser = { workspace = true }
+rlang-types = { workspace = true }
+rlang-semantic = { workspace = true }
+rlang-ir = { workspace = true }
+rlang-optimizer = { workspace = true }
+rlang-cranelift = { workspace = true }
+serde = { workspace = true }
+toml = { workspace = true }
+tempfile.workspace = true

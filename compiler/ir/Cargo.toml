@@ -1,0 +1,11 @@
+[package]
+name = "rlang-ir"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+rlang-diagnostics = { workspace = true }
+rlang-ast = { workspace = true }
+rlang-types = { workspace = true }
+rlang-semantic = { workspace = true }

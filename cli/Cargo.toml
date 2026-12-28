@@ -1,0 +1,20 @@
+[package]
+name = "rlang"
+version.workspace = true
+repository.workspace = true
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "rlang"
+path = "src/main.rs"
+
+[dependencies]
+clap = { workspace = true }
+rlang-driver = { workspace = true }
+rlang-optimizer = { workspace = true }
+rlang-cranelift = { workspace = true }
+rlang-fmt = { workspace = true }
+rlang-pkg = { workspace = true }
+tempfile.workspace = true

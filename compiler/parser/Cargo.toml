@@ -1,0 +1,10 @@
+[package]
+name = "rlang-parser"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+rlang-diagnostics = { workspace = true }
+rlang-lexer = { workspace = true }
+rlang-ast = { workspace = true }

@@ -1,0 +1,55 @@
+[workspace]
+resolver = "2"
+members = [
+    "compiler/diagnostics",
+    "compiler/lexer",
+    "compiler/ast",
+    "compiler/parser",
+    "compiler/types",
+    "compiler/semantic",
+    "compiler/ir",
+    "compiler/optimizer",
+    "compiler/backend/cranelift",
+    "compiler/driver",
+    "runtime",
+    "cli",
+    "package-manager",
+    "formatter",
+    "lsp",
+    "debugger",
+]
+
+[workspace.package]
+version = "0.1.0-alpha.1"
+edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/suryaprabhaz/RLang"
+authors = ["RLang Contributors"]
+
+[workspace.dependencies]
+rlang-diagnostics = { path = "compiler/diagnostics" }
+rlang-lexer = { path = "compiler/lexer" }
+rlang-ast = { path = "compiler/ast" }
+rlang-parser = { path = "compiler/parser" }
+rlang-types = { path = "compiler/types" }
+rlang-semantic = { path = "compiler/semantic" }
+rlang-ir = { path = "compiler/ir" }
+rlang-optimizer = { path = "compiler/optimizer" }
+rlang-cranelift = { path = "compiler/backend/cranelift" }
+rlang-driver = { path = "compiler/driver" }
+rlang-fmt = { path = "formatter" }
+rlang-pkg = { path = "package-manager" }
+
+cranelift-codegen = "0.139.1"
+cranelift-frontend = "0.139.1"
+cranelift-module = "0.139.1"
+cranelift-native = "0.139.1"
+cranelift-object = "0.139.1"
+target-lexicon = "0.13.6"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+sha2 = "0.10"
+hex = "0.4"
+clap = { version = "4.5", features = ["derive"] }
+tempfile = "3.14"

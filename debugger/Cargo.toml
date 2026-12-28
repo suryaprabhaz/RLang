@@ -1,0 +1,13 @@
+[package]
+name = "rlang-debug"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+clap = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+rlang-driver = { workspace = true }
+rlang-optimizer = { workspace = true }
+tempfile.workspace = true

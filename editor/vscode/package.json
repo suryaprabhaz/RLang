@@ -1,0 +1,109 @@
+{
+  "name": "rlang-language-support",
+  "displayName": "RLang Language Support",
+  "description": "Official language support, LSP diagnostics, formatting, snippets, and debugging for RLang (.rl).",
+  "version": "0.1.0",
+  "publisher": "rlang-lang",
+  "license": "Apache-2.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Formatters",
+    "Debuggers"
+  ],
+  "activationEvents": [
+    "onLanguage:rlang"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "rlang",
+        "aliases": ["RLang", "rlang"],
+        "extensions": [".rl"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "rlang",
+        "scopeName": "source.rlang",
+        "path": "./syntaxes/rlang.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "rlang",
+        "path": "./snippets/rlang.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "rlang.runFile",
+        "title": "RLang: Run Current File"
+      },
+      {
+        "command": "rlang.buildFile",
+        "title": "RLang: Build Native Executable"
+      },
+      {
+        "command": "rlang.checkFile",
+        "title": "RLang: Type Check File"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "rlang",
+        "label": "RLang Debug",
+        "languages": ["rlang"],
+        "configurationAttributes": {
+          "launch": {
+            "required": ["program"],
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "Absolute path to the .rl entry file",
+                "default": "${file}"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "configuration": {
+      "title": "RLang",
+      "properties": {
+        "rlang.compilerPath": {
+          "type": "string",
+          "default": "rlang",
+          "description": "Path to the rlang compiler executable"
+        },
+        "rlang.lspPath": {
+          "type": "string",
+          "default": "rlang-lsp",
+          "description": "Path to the rlang-lsp language server executable"
+        },
+        "rlang.debugPath": {
+          "type": "string",
+          "default": "rlang-debug",
+          "description": "Path to the rlang-debug DAP executable"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}

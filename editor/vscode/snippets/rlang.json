@@ -1,0 +1,62 @@
+{
+  "Say Hello": {
+    "prefix": "say",
+    "body": ["say \"${1:Hello, World!}\""],
+    "description": "Print output with say"
+  },
+  "Make Function": {
+    "prefix": "make",
+    "body": [
+      "make ${1:name}(${2:params}) -> ${3:nothing}:",
+      "    ${0:pass}"
+    ],
+    "description": "Declare an RLang function"
+  },
+  "If / Else": {
+    "prefix": "if",
+    "body": [
+      "if ${1:condition}:",
+      "    ${2}",
+      "else:",
+      "    ${0}"
+    ],
+    "description": "If/else conditional block"
+  },
+  "Repeat Loop": {
+    "prefix": "repeat",
+    "body": [
+      "repeat ${1:5}:",
+      "    ${0}"
+    ],
+    "description": "Repeat N times"
+  },
+  "For Loop": {
+    "prefix": "for",
+    "body": [
+      "for ${1:item} in ${2:items}:",
+      "    ${0}"
+    ],
+    "description": "Iterate over collection or range"
+  },
+  "Class Declaration": {
+    "prefix": "class",
+    "body": [
+      "class ${1:Name}:",
+      "    make init(${2:params}):",
+      "        ${0}"
+    ],
+    "description": "Declare an RLang class"
+  },
+  "Try / Catch": {
+    "prefix": "try",
+    "body": [
+      "try:",
+      "    ${1}",
+      "catch error:",
+      "    say error.message",
+      "finally:",
+      "    ${0}"
+    ],
+    "description": "Try/catch/finally error handling"
+  }
+}

@@ -1,0 +1,6 @@
+name = "RLang"
+grammar = "rlang"
+path_suffixes = ["rl"]
+line_comments = ["# "]
+tab_size = 4
+hard_tabs = false

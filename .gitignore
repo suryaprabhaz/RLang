@@ -1,0 +1,13 @@
+target/
+build/
+rlang_packages/
+node_modules/
+editor/vscode/out/
+editor/vscode/dist/
+*.obj
+*.exe
+*.o
+*.log
+.env*
+.idea/
+.DS_Store

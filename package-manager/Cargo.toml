@@ -1,0 +1,20 @@
+[package]
+name = "rlang-pkg"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "rlpkg"
+path = "src/main.rs"
+
+[dependencies]
+clap = { workspace = true }
+serde = { workspace = true }
+toml = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }
+rlang-driver = { workspace = true }
+
+[dev-dependencies]
+tempfile.workspace = true
